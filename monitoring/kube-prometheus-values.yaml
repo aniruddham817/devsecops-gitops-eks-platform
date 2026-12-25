@@ -1,0 +1,19 @@
+# Values for prometheus-community/kube-prometheus-stack.
+# Change the Grafana admin password before using this anywhere real.
+grafana:
+  adminPassword: change-me-before-use
+  persistence:
+    enabled: false
+prometheus:
+  prometheusSpec:
+    retention: 7d
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        cpu: "1"
+        memory: 2Gi
+    ruleSelectorNilUsesHelmValues: false
+alertmanager:
+  enabled: true

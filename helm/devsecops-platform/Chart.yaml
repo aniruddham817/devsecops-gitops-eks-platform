@@ -1,0 +1,8 @@
+apiVersion: v2
+name: devsecops-platform
+description: Helm chart for the TaskBoard three-tier demo on EKS
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+maintainers:
+  - name: Aniruddha Mule

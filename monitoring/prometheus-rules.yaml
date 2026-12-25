@@ -1,0 +1,37 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: taskboard-alerts
+  namespace: taskboard
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: taskboard
+      rules:
+        - alert: TaskBoardPodCrashLooping
+          expr: |
+            rate(kube_pod_container_status_restarts_total{namespace="taskboard"}[15m]) > 0
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "A taskboard pod is restarting repeatedly"
+        - alert: TaskBoardReplicasUnavailable
+          expr: |
+            kube_deployment_status_replicas_available{namespace="taskboard", deployment="taskboard"}
+              < kube_deployment_spec_replicas{namespace="taskboard", deployment="taskboard"}
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "TaskBoard has fewer available replicas than desired"
+        - alert: TaskBoardHighCpu
+          expr: |
+            sum(rate(container_cpu_usage_seconds_total{namespace="taskboard", container="taskboard"}[5m]))
+              / sum(kube_pod_container_resource_limits{namespace="taskboard", resource="cpu"}) > 0.85
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "TaskBoard CPU usage is above 85% of its limit"

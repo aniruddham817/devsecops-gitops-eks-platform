@@ -1,0 +1,33 @@
+replicaCount: 2
+image:
+  repository: docker.io/aniruddham817/taskboard
+  tag: "latest"
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 3000
+ingress:
+  enabled: true
+  className: alb
+  host: taskboard.example.com
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+config:
+  port: "3000"
+  nodeEnv: production
+# Name of an existing Secret holding MONGO_URL (created outside Git).
+existingSecret: taskboard-secrets
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
