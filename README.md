@@ -7,6 +7,12 @@ by Argo CD instead of being changed by hand.
 
 Built and maintained by **Aniruddha Mule** ([@aniruddham817](https://github.com/aniruddham817)).
 
+## Screenshots
+
+![TaskBoard app running locally with tasks loaded from the API](docs/screenshots/taskboard.png)
+
+*TaskBoard app running locally with tasks loaded from the API.*
+
 ## Architecture
 
 ```mermaid

@@ -3,7 +3,7 @@ body { margin: 0; display: grid; place-items: start center; padding: 3rem 1rem; 
 .board { width: min(560px, 100%); }
 .subtitle { opacity: 0.75; }
 form { display: flex; gap: 0.5rem; margin: 1.25rem 0; }
-input { flex: 1; padding: 0.6rem 0.8rem; border-radius: 0.5rem; border: 1px solid #8886; }
+#new-title { flex: 1; padding: 0.6rem 0.8rem; border-radius: 0.5rem; border: 1px solid #8886; }
 button { padding: 0.6rem 1rem; border-radius: 0.5rem; border: 0; cursor: pointer; }
 ul { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
 li { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.9rem;
