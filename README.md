@@ -13,6 +13,18 @@ Built and maintained by **Aniruddha Mule** ([@aniruddham817](https://github.com/
 
 *TaskBoard app running locally with tasks loaded from the API.*
 
+![TaskBoard after adding DevOps tasks and completing two of them](docs/screenshots/taskboard-completed.png)
+
+*TaskBoard after adding DevOps tasks and completing two of them.*
+
+![DevSecOps pipeline: OWASP, SonarQube and Trivy gates before ArgoCD](docs/screenshots/pipeline-architecture.png)
+
+*DevSecOps pipeline: OWASP, SonarQube and Trivy gates before ArgoCD.*
+
+![Platform architecture with Helm, EKS, Prometheus and Grafana](docs/screenshots/platform-architecture.png)
+
+*Platform architecture with Helm, EKS, Prometheus and Grafana.*
+
 ## Architecture
 
 ```mermaid
