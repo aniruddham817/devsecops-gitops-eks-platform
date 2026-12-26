@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: taskboard
-          image: docker.io/aniruddham817/taskboard:latest
+          image: docker.io/aniruddham817/taskboard:1.0.0  # CI replaces this with an immutable build tag
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
